@@ -1,12 +1,23 @@
 
 [torabo-tsuki LP](https://github.com/sekigon-gonnoc/torabo-tsuki-lp)用のZMKファームウェア
 
-* _centralがついているuf2をトラックボールがついている方に、_peripheralを反対側に書き込んでください
+右側（トラックボール側）には、PCに表示したい名前に合わせて次のうち1つを書き込みます。3種類とも同じキーマップを使用します。
+
+| USB・Bluetoothのデバイス名 | 右側のファームウェア |
+| --- | --- |
+| `torabo-tsuki`（従来版） | `torabo_tsuki_lp_right_central.uf2` |
+| `torabo-tsuki-S` | `torabo_tsuki_lp_right_central_S.uf2` |
+| `torabo-tsuki-XS` | `torabo_tsuki_lp_right_central_XS.uf2` |
+
+左側は全種類共通の `torabo_tsuki_lp_left_peripheral.uf2` です。すでに同じ44キー版を使用している場合、名前の変更だけなら左側のファームウェアは共通のままです。
+
+Bluetoothで旧名が残る場合は、[ZMKの説明](https://zmk.dev/docs/config/system)に従って保存設定をリセットし、再ペアリングしてください。**リセットするとペアリング情報やStudioの保存設定が消えます。** 事前に設定を控え、2台の左右が混ざらないよう1台ずつ作業してください。
+
 * キーマップはkeymap-editorおよびzmk-studioで編集できます
 
-## Sサイズ専用ファームウェア
+## S・XS共通の44キー配列
 
-このブランチはSサイズの44キー専用です。Lサイズの配列と、Sサイズに存在しない22キーの定義を除外しています。
+S・XSともにSサイズの44キー配列を使用します。Lサイズの配列と、Sサイズに存在しない22キーの定義を除外しています。
 
 **旧ファームウェアからの移行前に、[移行手順と注意事項](docs/s-size-only.md#移行時の注意)を確認してください。** Studioの保存済みキーマップは新しいキー番号と互換性がありません。確実に消去するためのsettings_resetはBluetoothのペアリング情報なども消去します。
 

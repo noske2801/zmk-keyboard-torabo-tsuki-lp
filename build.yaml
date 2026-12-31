@@ -18,4 +18,14 @@ include:
     cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y
     artifact-name: torabo_tsuki_lp_right_central
   - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_KEYBOARD_NAME='"torabo-tsuki-S"'
+    artifact-name: torabo_tsuki_lp_right_central_S
+  - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_KEYBOARD_NAME='"torabo-tsuki-XS"'
+    artifact-name: torabo_tsuki_lp_right_central_XS
+  - board: bmp_boost
     shield: settings_reset
