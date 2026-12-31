@@ -50,7 +50,6 @@ EXPECTED_EDITOR_HASH = '0baf1c3ff72d7e017202d617df5beca74479bbad88863092bc33f420
 EXPECTED_NONPOSITION_HASH = '2af14746825a1482da711587fa8e7885c9d1c84677acc92c76897c178ab63dff'
 EXPECTED_UNCHANGED_HASHES = {'.github/workflows/build.yml': 'd07100d5bf5a89a1839c995e3bc7703d70a91721351ade2f66ef9c3b1b27a1a5',
  'CMakeLists.txt': '136735dc5968fba83109a58599995aa2c54cb957e3c48ea482f16338704cff54',
- 'build.yaml': '7f6e76bd74dd0a67744ef16a5518b1942d31dbbd06f67ee7dbcf5c198529776a',
  'config/west.yml': '51c9c6250fb9d9bf823952d7b2d59d4d2eb081aa6e2222d5a4aaf6263aba8498',
  'src/board.c': '82ac24a6ca1dd2ae716eb4e30e300b3572e7a4f5500d13424c439dcb517b0947',
  'zephyr/module.yml': '048afda22031611dcbd5d6eba8a821f49b1c14b3801dcfb284b976107677f010',
@@ -235,6 +234,20 @@ class SLayoutTests(unittest.TestCase):
         self.assertEqual(44, len(keys))
         self.assertEqual(EXPECTED_EDITOR_HASH, fingerprint(keys))
         self.assertEqual([], info["sensors"])
+
+    def test_build_only_adds_named_centrals(self):
+        original = read("build.yaml")
+        for size in ("S", "XS"):
+            variant = f"""  - board: bmp_boost
+    shield: torabo_tsuki_lp_right
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_KEYBOARD_NAME='"torabo-tsuki-{size}"' -DCONFIG_BT_DEVICE_NAME_DYNAMIC=n -DCONFIG_BT_DEVICE_NAME_GATT_WRITABLE=n
+    artifact-name: torabo_tsuki_lp_right_central_{size}
+"""
+            self.assertEqual(1, original.count(variant))
+            original = original.replace(variant, "")
+        self.assertEqual("7f6e76bd74dd0a67744ef16a5518b1942d31dbbd06f67ee7dbcf5c198529776a",
+                         fingerprint(original.strip()))
 
     def test_unrelated_configuration_is_unchanged(self):
         for path, expected in EXPECTED_UNCHANGED_HASHES.items():
