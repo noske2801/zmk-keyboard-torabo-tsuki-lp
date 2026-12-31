@@ -241,7 +241,7 @@ class SLayoutTests(unittest.TestCase):
             variant = f"""  - board: bmp_boost
     shield: torabo_tsuki_lp_right
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_KEYBOARD_NAME='"torabo-tsuki-{size}"'
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=y -DCONFIG_ZMK_KEYBOARD_NAME='"torabo-tsuki-{size}"' -DCONFIG_BT_DEVICE_NAME_DYNAMIC=n -DCONFIG_BT_DEVICE_NAME_GATT_WRITABLE=n
     artifact-name: torabo_tsuki_lp_right_central_{size}
 """
             self.assertEqual(1, original.count(variant))
